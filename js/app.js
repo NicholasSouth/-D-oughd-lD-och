@@ -117,7 +117,7 @@
     return field;
   }
   function liveFont() {
-    const field = select('', [['Times New Roman', 'Times New Roman'], ['Consolas', 'Consolas']], v => Editor.run('fontName', v));
+    const field = select('', [['Times New Roman', 'Times New Roman'], ['Consolas', 'Consolas'], ['OneStroke', 'OneStroke']], v => Editor.run('fontName', v));
     (field.matches('select') ? field : field.querySelector('select')).dataset.live = 'font';
     return field;
   }
@@ -138,6 +138,7 @@
           icon('find', 'View a PDF (read only)', () => DropPanel('View PDF', '.pdf', Viewer.open), 'View PDF'),
           icon('word', 'View a Word file (read only)', () => DropPanel('View Word', '.docx', Viewer.open), 'View Word'),
           icon('type', 'Turn a Word file into an editable document', () => DropPanel('Edit Word', '.docx', editWord), 'Edit Word'))),
+        section('App font', select('', [['Consolas', 'consolas'], ['OneStroke', 'onestroke']], Theme.setFont, document.documentElement.dataset.font)),
         section('Autosave', row(autoButton()), row(input('Every (min)', 'number', Autosave.prefs.minutes, v => Autosave.set({ minutes: v }))))],
       Home: [
         section('Clipboard', row(icon('paste', 'Paste', paste, 'Paste'), stack(icon('cut', 'Cut', run('cut')), icon('copy', 'Copy', run('copy'))))),
@@ -365,3 +366,6 @@ function about() {
   logo.append(picture());
   document.querySelector('#top .brand').before(logo);
 })();
+
+// A web font arrives after the first layout, so lay the pages out again when it does.
+document.fonts?.load('13px OneStroke').then(() => { Editor.reflow(); Editor.onChange(); }).catch(() => {});

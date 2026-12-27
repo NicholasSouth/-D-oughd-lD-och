@@ -78,7 +78,7 @@ const Exporter = (() => {
       if (e.nodeName === 'U' || e.style.textDecorationLine.includes('underline')) underline = true;
       if (!fill && e.style.backgroundColor && e.style.backgroundColor !== 'transparent') fill = hex(e.style.backgroundColor);
     }
-    const font = css.fontFamily.includes('Consolas') ? 'Consolas' : 'Times New Roman';
+    const font = css.fontFamily.includes('OneStroke') ? 'OneStroke' : css.fontFamily.includes('Consolas') ? 'Consolas' : 'Times New Roman';
     return `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${+css.fontWeight >= 600 ? '<w:b/>' : ''}${css.fontStyle === 'italic' ? '<w:i/>' : ''}<w:color w:val="${hex(css.color)}"/><w:sz w:val="${Math.round(parseFloat(css.fontSize) * 1.5)}"/>${underline ? '<w:u w:val="single"/>' : ''}${fill ? `<w:shd w:val="clear" w:fill="${fill}"/>` : ''}</w:rPr>${node.textContent.split('\t').map(t => `<w:t xml:space="preserve">${esc(t)}</w:t>`).join('<w:tab/>')}</w:r>`;
   }
   function para(nodes, el, breakBefore) {

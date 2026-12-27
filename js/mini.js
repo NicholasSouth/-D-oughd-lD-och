@@ -16,7 +16,7 @@
   const act = command => () => Editor.run(command);
 
   function textBar(cell) {
-    const font = UI.select('', [['Times New Roman', 'Times New Roman'], ['Consolas', 'Consolas']], v => Editor.run('fontName', v));
+    const font = UI.select('', [['Times New Roman', 'Times New Roman'], ['Consolas', 'Consolas'], ['OneStroke', 'OneStroke']], v => Editor.run('fontName', v));
     (font.matches('select') ? font : font.querySelector('select')).dataset.live = 'font';
     const size = Live.input('', 'size', v => { if (v > 0) Editor.fontSize(v); });
     const bump = step => () => { Editor.fontSize((+size.querySelector('input').value || 13) + step); Live.sync(); };

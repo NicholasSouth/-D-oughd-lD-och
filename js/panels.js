@@ -47,7 +47,7 @@ const Live = (() => {
   const get = {
     orientation,
     size: () => same(el => round(parseFloat(getComputedStyle(el).fontSize) * 0.75)),
-    font: () => same(el => /consolas/i.test(getComputedStyle(el).fontFamily.split(',')[0]) ? 'Consolas' : 'Times New Roman'),
+    font: () => same(el => ((f) => /onestroke/i.test(f) ? 'OneStroke' : /consolas/i.test(f) ? 'Consolas' : 'Times New Roman')(getComputedStyle(el).fontFamily.split(',')[0])),
     spacing: () => same(el => { const c = getComputedStyle(block(el)); return round(parseFloat(c.lineHeight) / parseFloat(c.fontSize)); }),
     before: () => same(el => round(parseFloat(getComputedStyle(block(el)).marginTop) * 0.75)),
     after: () => same(el => round(parseFloat(getComputedStyle(block(el)).marginBottom) * 0.75)),

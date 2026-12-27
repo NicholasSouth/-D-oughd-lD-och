@@ -1,8 +1,14 @@
-# D'oughd'lD'och v1.0
+# D'oughd'lD'och v2.0
 
 A browser word processor modelled on Microsoft Word, with a strong focus on drawing: real pages, a ribbon, tables and pictures, pen and highlighter, page patterns, its own `.docf` file type, export to PDF and Word, and import from Word.
 
 No install, no build step, no account. Your documents stay in your browser; there is no server.
+
+---
+
+## What is new in v2.0
+- New font OneStroke is here! It is created by me, royalty free, you can use it as a default font for the website
+- I published this static website to github, you can check the link in the [How to use](#how-to-use) section
 
 ---
 
@@ -29,7 +35,7 @@ No install, no build step, no account. Your documents stay in your browser; ther
 ## Features
 
 ### Writing
-- **Fonts:** Times New Roman (default) or Consolas, any size, font color and highlight.
+- **Fonts:** Times New Roman (default), Consolas or OneStroke (my own font), any size, font color and highlight.
 - **Paragraphs:** alignment, line spacing, space before and after.
 - **Tabs:** set the length (default 1 cm) and the fill: blank, dots, underscores or any letters.
 - **Show ¶** for paragraph marks, spaces, tabs and page breaks.
@@ -102,6 +108,8 @@ js/
   files.js        .docf save and open
   import.js       .docx to .docf
   export.js       PDF and Word export
+fonts/
+  OneStroke.ttf   a simple font using one stroke for all letter in the basic English alphabet
 ```
 
 ## Credits and licenses
@@ -116,7 +124,9 @@ The website (code and design) is the intellectual property of **Nguyen Thien Nha
 | [PDF.js](https://github.com/mozilla/pdf.js) 3.11.174 | Viewing PDFs | Apache 2.0 |
 | [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) 0.3.2 | Viewing Word files | Apache 2.0 |
 
-Times New Roman and Consolas are **not** included; the site uses them only if your device has them. Icons are drawn for this project.
+Times New Roman and Consolas are **not** included; the site uses them only if your device has them. OneStroke is my own font, free to use it if needed.
+
+Icons are drawn for this project.
 
 ## File format
 

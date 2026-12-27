@@ -12,7 +12,7 @@ const DocxImport = (() => {
   const runProps = p => ({
     b: on(kid(p, 'b')), i: on(kid(p, 'i')), u: on(kid(p, 'u')),
     size: at(kid(p, 'sz')) / 2 || undefined,
-    font: at(kid(p, 'rFonts'), 'w:ascii') ? (/consolas|courier|mono/i.test(at(kid(p, 'rFonts'), 'w:ascii')) ? 'Consolas' : 'Times New Roman') : undefined,
+    font: at(kid(p, 'rFonts'), 'w:ascii') ? (/onestroke/i.test(at(kid(p, 'rFonts'), 'w:ascii')) ? 'OneStroke' : /consolas|courier|mono/i.test(at(kid(p, 'rFonts'), 'w:ascii')) ? 'Consolas' : 'Times New Roman') : undefined,
     color: /^[0-9a-f]{6}$/i.test(at(kid(p, 'color'))) ? '#' + at(kid(p, 'color')) : undefined,
     bg: /^[0-9a-f]{6}$/i.test(at(kid(p, 'shd'), 'w:fill')) ? '#' + at(kid(p, 'shd'), 'w:fill') : { yellow: '#ffff00', green: '#00ff00', cyan: '#00ffff', magenta: '#ff00ff', lightGray: '#d3d3d3' }[at(kid(p, 'highlight'))]
   });

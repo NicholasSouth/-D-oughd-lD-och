@@ -5,6 +5,8 @@ const Theme = (() => {
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   root.dataset.theme = read('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   root.dataset.accent = read('accent') || 'peach';
+  root.dataset.font = read('font') || 'consolas';
+  const setFont = name => { root.dataset.font = name; write('font', name); };
 
   function controls() {
     const dark = UI.button('Dark', () => set('theme', root.dataset.theme === 'dark' ? 'light' : 'dark'));
@@ -20,5 +22,5 @@ const Theme = (() => {
     box.classList.add('spacer');
     return box;
   }
-  return { controls };
+  return { controls, setFont };
 })();

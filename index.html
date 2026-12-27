@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>D'oughd'lD'och</title>
+	<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="icon.ico">
+</head>
+<body>
+	<header>
+		<div id="top" class="card row"><nav id="tabs" class="row"></nav></div>
+		<div id="ribbon" class="card"></div>
+	</header>
+	<main>
+		<div id="ruler"></div>
+		<div id="page" contenteditable="true" spellcheck="true"></div>
+	</main>
+	<footer class="card row">
+		<span id="words"></span>
+		<span id="saved"></span>
+		<div class="zoombar">
+			<span>Zoom</span>
+			<button id="zoomOut" type="button" title="Zoom out (Ctrl -)" aria-label="Zoom out">−</button>
+			<input id="zoom" type="range" min="25" max="200" value="100" aria-label="Zoom">
+			<button id="zoomIn" type="button" title="Zoom in (Ctrl +)" aria-label="Zoom in">+</button>
+			<input id="zoomValue" type="number" min="25" max="200" value="100" aria-label="Zoom percent">
+			<span>%</span>
+		</div>
+	</footer>
+	<input id="file" type="file" accept=".docf" hidden>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script src="js/icons.js"></script>
+	<script src="js/components.js"></script>
+	<script src="js/picker.js"></script>
+	<script src="js/theme.js"></script>
+	<script src="js/editor.js"></script>
+	<script src="js/files.js"></script>
+	<script src="js/tools.js"></script>
+	<script src="js/objects.js"></script>
+	<script src="js/export.js"></script>
+	<script src="js/page.js"></script>
+	<script src="js/ink.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.2/dist/docx-preview.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+	<script src="js/panels.js"></script>
+	<script src="js/import.js"></script>
+	<script src="js/app.js"></script>
+	<script src="js/mini.js"></script>
+</body>
+</html>
